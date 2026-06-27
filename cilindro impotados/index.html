@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cirilo Imports | Sistema para Mecânica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <h2>Cirilo Imports</h2>
+      </div>
+
+      <div class="profile">
+        <img src="image.png" alt="">
+        <div>
+          <h3>Pedro</h3>
+          <span>Administrador</span>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="agendamentos.html">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Lista de Agendamentos</span>
+        </a>
+
+        <a href="ordem-servico/ordem-servico.html">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <span>Ordem de Serviço</span>
+        </a>
+
+        <a href="estoque/estoque.html">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Organização de Estoque</span>
+        </a>
+
+        <a href="relatorios.html">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Relatórios</span>
+        </a>
+
+        <a href="configuracoes.html">
+          <i class="fa-solid fa-gear"></i>
+          <span>Configurações</span>
+        </a>
+      </nav>
+
+      <button class="logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Sair
+      </button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <button class="menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Pesquisar cliente, veículo ou OS">
+        </div>
+
+        <div class="top-actions">
+          <button>
+            <i class="fa-regular fa-bell"></i>
+          </button>
+
+          <button>
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <img src="image.png" alt="">
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <h1>Bem-vindo de volta 👋</h1>
+          <p>Veja tudo o que está acontecendo hoje na oficina.</p>
+        </div>
+
+        <button class="new-os">
+          <i class="fa-solid fa-plus"></i>
+          Nova Ordem
+        </button>
+      </section>
+
+      <section class="cards">
+        <div class="card blue">
+          <div>
+            <span>Total de OS</span>
+            <h2 class="counter" id="dashboardTotalOrders">0</h2>
+          </div>
+          <i class="fa-solid fa-file-circle-plus"></i>
+        </div>
+
+        <div class="card green">
+          <div>
+            <span>Em andamento</span>
+            <h2 class="counter" id="dashboardProgressOrders">0</h2>
+          </div>
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+
+        <div class="card orange">
+          <div>
+            <span>Peças no estoque</span>
+            <h2 class="counter" id="dashboardStockQuantity">0</h2>
+          </div>
+          <i class="fa-solid fa-box"></i>
+        </div>
+
+        <div class="card purple">
+          <div>
+            <span>Receita total</span>
+            <h2 id="dashboardOrdersValue">R$ 0,00</h2>
+          </div>
+          <i class="fa-solid fa-coins"></i>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel chart">
+          <div class="panel-header">
+            <h2>Resumo da Oficina</h2>
+            <button>Ver tudo</button>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-item">
+              <span>Aguardando aprovação</span>
+              <strong id="dashboardWaitingOrders">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Concluídas</span>
+              <strong id="dashboardDoneOrders">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Canceladas</span>
+              <strong id="dashboardCanceledOrders">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Valor do estoque</span>
+              <strong id="dashboardStockValue">R$ 0,00</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Peças usadas em OS</span>
+              <strong id="dashboardOsParts">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Total em peças usadas</span>
+              <strong id="dashboardOsPartsValue">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel status">
+          <div class="panel-header">
+            <h2>Últimas OS</h2>
+          </div>
+
+          <div id="recentOrdersList" class="dashboard-list"></div>
+        </div>
+
+        <div class="panel status">
+          <div class="panel-header">
+            <h2>Estoque Baixo</h2>
+          </div>
+
+          <div id="lowStockList" class="dashboard-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

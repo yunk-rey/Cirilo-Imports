@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cirilo Imports - Estoque</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="estoque.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-screwdriver-wrench"></i>
+      <h2>Cirilo Imports</h2>
+    </div>
+
+    <div class="profile">
+      <img src="/image.png" alt="Pedro">
+      <div>
+        <h4>Pedro</h4>
+        <p>Administrador</p>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a href="../index.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="../agendamentos.html">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Lista de Agendamentos</span>
+      </a>
+
+      <a href="../ordem-servico/ordem-servico.html">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Ordem de Serviço</span>
+      </a>
+
+      <a href="estoque.html" class="active">
+        <i class="fa-solid fa-box-open"></i>
+        <span>Organização de Estoque</span>
+      </a>
+
+      <a href="../relatorios.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Relatórios</span>
+      </a>
+
+      <a href="../configuracoes.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Configurações</span>
+      </a>
+    </nav>
+
+    <button class="logout">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Sair
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="search-area">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearch" placeholder="Pesquisar peça, SKU ou categoria">
+      </div>
+
+      <div class="top-icons">
+        <button><i class="fa-regular fa-bell"></i></button>
+        <button><i class="fa-regular fa-moon"></i></button>
+        <img src="/image.png" alt="Pedro">
+      </div>
+    </header>
+
+    <section class="page-head">
+      <div>
+        <h1>Estoque</h1>
+        <p>Cadastre peças, controle quantidades e organize os itens usados nas ordens.</p>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="formTitle">Adicionar Peça</h2>
+          <button class="icon-btn" onclick="clearForm()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="itemForm">
+          <input type="hidden" id="editId">
+
+          <div class="form-grid">
+            <label>
+              Quantidade *
+              <input id="quantity" type="number" min="1" value="1" required>
+            </label>
+
+            <label>
+              Preço Unitário (R$) *
+              <input id="unitPrice" type="number" min="0" step="0.01" value="0" required>
+            </label>
+          </div>
+
+          <label>
+            Buscar Peça no Estoque
+            <div class="stock-search">
+              <input id="stockSearch" placeholder="Buscar peça...">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="stock-results hidden" id="stockResults"></div>
+          </label>
+
+          <button class="new-product-toggle" type="button" onclick="openNewProduct()">
+            <i class="fa-solid fa-plus"></i>
+            Cadastrar peça nova
+          </button>
+
+          <div class="selected-product hidden" id="selectedProductBox">
+            <span>Peça selecionada:</span>
+            <strong id="selectedProductName"></strong>
+          </div>
+
+          <div class="new-product hidden" id="newProductBox">
+            <div class="new-product-head">
+              <strong>Nova Peça</strong>
+              <button type="button" onclick="closeNewProduct()">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <label>
+              Nome da Peça *
+              <input id="name" placeholder="Nome da peça">
+            </label>
+
+            <div class="form-grid">
+              <label>
+                Preço de Venda (R$) *
+                <input id="salePrice" type="number" min="0" step="0.01" value="0">
+              </label>
+
+              <label>
+                Estoque Inicial *
+                <input id="stock" type="number" min="0" value="0">
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                SKU opcional
+                <input id="sku" placeholder="Código">
+              </label>
+
+              <label>
+                Categoria opcional
+                <input id="category" placeholder="Categoria">
+              </label>
+            </div>
+
+            <p class="hint">
+              <i class="fa-solid fa-circle-info"></i>
+              Essa peça será cadastrada no estoque.
+            </p>
+
+            <button class="btn primary" type="button" onclick="saveManualItem()">
+              <i class="fa-regular fa-floppy-disk"></i>
+              Cadastrar peça
+            </button>
+          </div>
+
+          <div class="total-preview">
+            <span>Total</span>
+            <strong id="previewTotal">R$ 0,00</strong>
+            <small id="previewText">Calculado automaticamente: 1 x R$ 0,00</small>
+          </div>
+
+          <button class="btn primary submit" type="submit">
+            <i class="fa-regular fa-floppy-disk"></i>
+            Adicionar Peça
+          </button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Qtd</th>
+                <th>Preço Unit.</th>
+                <th>Total</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="mini-cards">
+          <div class="mini-card blue">
+            <span><i class="fa-solid fa-cube"></i> Peças</span>
+            <b id="partsCount">0</b>
+          </div>
+<button class="mini-card green stock-open" type="button" onclick="openStockModal()">
+  <span><i class="fa-solid fa-boxes-stacked"></i> Em estoque</span>
+  <b id="stockCount">0</b>
+</button>
+</div> 
+
+<div class="side-card center">
+        <div class="side-card center">
+          <span>Total de Itens</span>
+          <b id="itemsCount">0</b>
+        </div>
+
+        <div class="side-card">
+          <h3><i class="fa-solid fa-dollar-sign"></i> Cálculos Financeiros</h3>
+
+          <div class="line"><span>Subtotal Peças:</span><b id="partsSubtotal">R$ 0,00</b></div>
+
+          <hr>
+
+          <div class="line total"><span>Total Calculado:</span><b id="totalCalculated">R$ 0,00</b></div>
+
+          <label class="approved-label">
+            Orçamento Aprovado
+            <input id="approvedValue" type="number" min="0" step="0.01" value="0">
+          </label>
+
+          <div class="line"><span>Valor Estimado:</span><b id="estimatedValue">R$ 0,00</b></div>
+          <div class="line danger"><span>Diferença:</span><b id="differenceValue">R$ 0,00</b></div>
+          <div class="line"><span>Variação:</span><b class="pill" id="variationValue">0%</b></div>
+
+          <div class="budget-status" id="budgetStatus">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Acima do Orçamento
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Estatísticas</h3>
+          <div class="line"><span>Preço médio por item:</span><b id="averagePrice">R$ 0,00</b></div>
+          <div class="line"><span>Item mais caro:</span><b id="highestPrice">R$ 0,00</b></div>
+          <div class="line"><span>Item mais barato:</span><b id="lowestPrice">R$ 0,00</b></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+<div class="modal" id="stockModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Peças cadastradas no estoque</h3>
+
+      <button type="button" onclick="closeStockModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="stock-modal-body">
+      <div class="stock-modal-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="stockModalSearch" placeholder="Buscar peça cadastrada">
+      </div>
+
+      <div class="stock-list" id="stockList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="estoque.js"></script>
+</body>
+</html>
